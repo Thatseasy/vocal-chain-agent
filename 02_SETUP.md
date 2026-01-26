@@ -60,8 +60,10 @@ We need to tell the AI what tools you have.
 3.  **Magic happens:**
     *   It creates a `plugins.json` file (internal memory).
     *   It copies your plugin list to the **Clipboard**.
-4.  Go to your Notion "Plugin Database".
-5.  Perform a "Paste" (Ctrl+V) into the main column to add them all at once (if Notion supports bulk paste), or add the most important ones manually using the list.
+4.  **Auto-Sync**:
+    *   The Engine will **automatically** upload your plugins to Notion when it starts.
+    *   No manual copy-paste required!
+    *   Just ensure `NOTION_PLUGIN_DB_ID` is set in your `.env`.
 
 ## 5. Verify Setup
 Run the engine in "Dry Run" mode (it checks connections but writes nothing).

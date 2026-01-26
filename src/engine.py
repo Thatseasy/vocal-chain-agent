@@ -1,174 +1,88 @@
 import os
 import json
-import time
-import requests
-import google.generativeai as genai
+import logging
 from dotenv import load_dotenv
+from typing import List, Dict
 
-# --- CONFIG ---
+# Integration modules
+from integration.notion import NotionIntegrator
+from integration.gemini import GeminiIntegrator
+
+# Configure Logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger("VocalChainEngine")
+
+# Load Env
 load_dotenv()
-NOTION_TOKEN = os.getenv("NOTION_TOKEN")
-REQUESTS_DB_ID = os.getenv("NOTION_REQUESTS_DB_ID")
-CHAINS_DB_ID = os.getenv("NOTION_CHAINS_DB_ID")
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-HEADERS = {
-    "Authorization": f"Bearer {NOTION_TOKEN}",
-    "Content-Type": "application/json",
-    "Notion-Version": "2022-06-28"
-}
-
-# --- HELPERS ---
-def load_plugins():
+def load_plugins_cache(path: str = "plugins.json") -> List[Dict[str, str]]:
+    """Loads the list of installed plugins from the JSON file."""
+    if not os.path.exists(path):
+        logger.warning(f"Plugin cache not found at {path}. run 'Get-VstPlugins.ps1' first.")
+        return []
+    
     try:
-        path = os.path.join(os.path.dirname(__file__), "..", "plugins.json")
-        with open(path, "r", encoding="utf-8") as f:
+        with open(path, 'r', encoding='utf-8') as f:
             return json.load(f)
-    except FileNotFoundError:
-        return []
-
-def get_new_requests():
-    url = f"https://api.notion.com/v1/databases/{REQUESTS_DB_ID}/query"
-    payload = {
-        "filter": {
-            "property": "Status",
-            "select": { "equals": "New" }
-        }
-    }
-    resp = requests.post(url, headers=HEADERS, json=payload)
-    if resp.status_code != 200:
-        print(f"Error querying Notion: {resp.text}")
-        return []
-    return resp.json().get("results", [])
-
-def update_status(page_id, status):
-    url = f"https://api.notion.com/v1/pages/{page_id}"
-    payload = {
-        "properties": {
-            "Status": { "select": { "name": status } }
-        }
-    }
-    requests.patch(url, headers=HEADERS, json=payload)
-
-def create_chain_step(chain_id, order, step_name, plugin, settings, why):
-    url = "https://api.notion.com/v1/pages"
-    payload = {
-        "parent": { "database_id": CHAINS_DB_ID },
-        "properties": {
-            "Step Name": { "title": [{ "text": { "content": step_name } }] },
-            "Chain ID": { "rich_text": [{ "text": { "content": chain_id } }] },
-            "Order": { "number": order },
-            "Plugin": { "rich_text": [{ "text": { "content": plugin } }] },
-            "Settings": { "rich_text": [{ "text": { "content": settings } }] },
-            "Why": { "rich_text": [{ "text": { "content": why } }] }
-        }
-    }
-    resp = requests.post(url, headers=HEADERS, json=payload)
-    if resp.status_code != 200:
-        print(f"Failed to write step {step_name}: {resp.text}")
-
-# --- AI LOGIC ---
-def generate_chain(prompt, genre, vibe, plugins):
-    print(f"🤖 User Ask: {prompt} ({genre} - {vibe})")
-    
-    # Format Plugins for Prompt (Limit to avoid context window issues if user has 1000s, assume top 200 for now or pass list intelligently)
-    # For now, simplistic dump
-    plugin_list_str = ", ".join([p["Name"] for p in plugins])
-    
-    system_prompt = f"""
-    You are a professional Audio Mixing Engineer agent.
-    You create Vocal Chains using ONLY the plugins the user owns.
-    
-    User's Plugins: {plugin_list_str}
-    
-    Task: Create a vocal chain for: 
-    - Genre: {genre}
-    - Vibe: {vibe}
-    - Context: {prompt}
-    
-    Output JSON ONLY. Format:
-    [
-      {{
-        "step_name": "Surgical EQ",
-        "plugin": "FabFilter Pro-Q 3",
-        "settings": "Low Cut 100Hz",
-        "why": "Clean up mud"
-      }}
-    ]
-    Use 4-8 steps. PREFER User's plugins. If a critical tool is missing, use a generic name like "Stock Compressor".
-    """
-    
-    genai.configure(api_key=GEMINI_API_KEY)
-    model = genai.GenerativeModel('gemini-pro')
-    
-    try:
-        response = model.generate_content(system_prompt)
-        # Cleanup markdown json wrapper if present
-        text = response.text.replace("```json", "").replace("```", "").strip()
-        return json.loads(text)
     except Exception as e:
-        print(f"AI Generation Failed: {e}")
+        logger.error(f"Failed to load plugin cache: {e}")
         return []
 
-# --- MAIN LOOP ---
 def main():
-    print("🚀 Vocal Chain Engine Started (Polling Notion...)")
-    plugins = load_plugins()
-    print(f"📚 Loaded {len(plugins)} plugins from library.")
+    logger.info("🚀 Starting Vocal Chain Engine...")
+    
+    # 1. Initialize Integrations
+    notion = NotionIntegrator()
+    gemini = GeminiIntegrator()
+    
+    # 2. Load Plugins
+    plugins = load_plugins_cache()
+    if not plugins:
+        logger.warning("No plugins loaded. Using fallback behavior (or might fail).")
+    else:
+        logger.info(f"Loaded {len(plugins)} plugins from cache.")
 
-    if not all([NOTION_TOKEN, REQUESTS_DB_ID, CHAINS_DB_ID, GEMINI_API_KEY]):
-        print("❌ Missing .env configuration! Please check 02_SETUP.md")
+    # 3. Check for Pending Requests
+    requests = notion.get_pending_requests()
+    logger.info(f"Found {len(requests)} pending requests.")
+    
+    if not requests:
+        logger.info("No work to do. Exiting.")
         return
 
-    while True:
-        try:
-            requests_list = get_new_requests()
-            if requests_list:
-                print(f"Found {len(requests_list)} new requests!")
-                
-                for req in requests_list:
-                    page_id = req["id"]
-                    props = req["properties"]
-                    
-                    # Extract Data safely
-                    name_list = props.get("Name", {}).get("title", [])
-                    name = name_list[0]["plain_text"] if name_list else "Untitled"
-                    
-                    genre_obj = props.get("Genre", {}).get("select")
-                    genre = genre_obj["name"] if genre_obj else "Any"
-                    
-                    vibe_list = props.get("Vibe", {}).get("rich_text", [])
-                    vibe = vibe_list[0]["plain_text"] if vibe_list else ""
-                    
-                    # PROCESS
-                    update_status(page_id, "Processing")
-                    chain_data = generate_chain(name, genre, vibe, plugins)
-                    
-                    if chain_data:
-                        # Write to Notion
-                        for i, step in enumerate(chain_data):
-                            create_chain_step(
-                                chain_id=name, # Using Request Name as ID for now
-                                order=i+1,
-                                step_name=step.get("step_name", "Step"),
-                                plugin=step.get("plugin", "Unknown"),
-                                settings=step.get("settings", "-"),
-                                why=step.get("why", "")
-                            )
-                        update_status(page_id, "Done")
-                        print(f"✅ Finished Request: {name}")
-                    else:
-                        update_status(page_id, "Error")
-                        print(f"❌ Failed to generate chain for {name}")
-
-            else:
-                # No new requests
-                pass
-                
-        except Exception as e:
-            print(f"Global Error: {e}")
+    # 4. Process Each Request
+    for req_page in requests:
+        request_data = notion.parse_request_item(req_page)
+        if not request_data:
+            continue
+            
+        req_name = request_data.get('name', 'Unnamed Request')
+        logger.info(f"Processing Request: {req_name} ({request_data.get('genre')} - {request_data.get('vibe')})")
         
-        time.sleep(5) # Poll every 5 seconds
+        # Mark as Processing
+        notion.update_request_status(request_data['id'], "Processing")
+        
+        # Explain Logic (LLM)
+        chain = gemini.generate_mixing_chain(request_data, plugins)
+        
+        if not chain:
+            logger.error("Failed to generate chain via Gemini.")
+            notion.update_request_status(request_data['id'], "Error")
+            continue
+            
+        # Write Results
+        logger.info(f"Generated {len(chain)} steps. Writing to Notion...")
+        for i, step in enumerate(chain, 1):
+            notion.create_chain_entry(req_name, i, step)
+            
+        # Finalize
+        notion.update_request_status(request_data['id'], "Done")
+        logger.info(f"✅ Completed Request: {req_name}")
+
+    logger.info("All tasks finished.")
 
 if __name__ == "__main__":
     main()

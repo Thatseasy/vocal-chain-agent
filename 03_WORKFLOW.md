@@ -49,4 +49,4 @@ python src/engine.py
 Bought a new plugin?
 1.  Run `scripts/Get-VstPlugins.ps1` again.
 2.  Restart the Engine.
-The AI now knows about your new toy.
+3.  **Done!** The Engine automatically detects changes and uploads new plugins to Notion.
