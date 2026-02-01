@@ -1,11 +1,11 @@
-# ⚙️ Setup & Environment
+# ⚙️ Installation & Setup
 
-Getting your **Vocal Chain Automator** ready is a one-time process.
+Getting your **Vocal Chain Generator** ready is a one-time process.
 
 ## 1. Prerequisites
 You need these installed on your Windows machine:
 
-1.  **Git & GitHub CLI** (You likely have this).
+1.  **Git** (for version control).
 2.  **Python 3.10+** (Required for the AI Engine).
 3.  **PowerShell** (Standard on Windows).
 
@@ -30,7 +30,7 @@ pip install -r requirements.txt
 
 ## 3. Configuration (.env)
 This file holds your secrets.
-1.  Copy `.env.example` to `.env`.
+1.  Copy `.env.template` to `.env`.
 2.  Open `.env` in a text editor.
 
 You need to fill in:
@@ -46,29 +46,27 @@ NOTION_TOKEN=ntqn_...
 GEMINI_API_KEY=...
 
 # --- NOTION DATABASES (IDs) ---
-# See "04_SCHEMA.md" for how to setup the Notion Template and get these IDs.
+# See "docs/reference/schema.md" for how to setup the Notion Template and get these IDs.
 NOTION_REQUESTS_DB_ID=...
 NOTION_CHAINS_DB_ID=...
 NOTION_PLUGIN_DB_ID=...
 ```
 
-## 4. Scan Your Plugins (The Easy Part)
+## 4. Scan Your Plugins
 We need to tell the AI what tools you have.
 
 1.  Go to `scripts/` folder.
 2.  Right-click `Get-VstPlugins.ps1` -> **"Run with PowerShell"**.
-3.  **Magic happens:**
+3.  **Result:**
     *   It creates a `plugins.json` file (internal memory).
     *   It copies your plugin list to the **Clipboard**.
 4.  **Auto-Sync**:
     *   The Engine will **automatically** upload your plugins to Notion when it starts.
-    *   No manual copy-paste required!
     *   Just ensure `NOTION_PLUGIN_DB_ID` is set in your `.env`.
 
 ## 5. Verify Setup
-Run the engine in "Dry Run" mode (it checks connections but writes nothing).
+Run the engine to verify connections:
 
 ```powershell
-python src/engine.py --check
+python src/engine.py
 ```
-*(Note: Flag implementation pending, simply running it works too).*

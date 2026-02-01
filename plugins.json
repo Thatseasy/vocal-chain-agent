@@ -1,0 +1,471 @@
+[
+  {
+    "name": "Waves StudioRack for OBS",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\Waves StudioRack for OBS.dll"
+  },
+  {
+    "name": "WaveShell1-VST 14.21_x64",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\WaveShell1-VST 14.21_x64.dll"
+  },
+  {
+    "name": "Crystallizer",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\Crystallizer.dll"
+  },
+  {
+    "name": "Decapitator",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\Decapitator.dll"
+  },
+  {
+    "name": "DevilLoc",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\DevilLoc.dll"
+  },
+  {
+    "name": "DevilLocDeluxe",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\DevilLocDeluxe.dll"
+  },
+  {
+    "name": "EchoBoy",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\EchoBoy.dll"
+  },
+  {
+    "name": "EffectRack",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Effect",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\EffectRack.dll"
+  },
+  {
+    "name": "FilterFreak1",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\FilterFreak1.dll"
+  },
+  {
+    "name": "FilterFreak2",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\FilterFreak2.dll"
+  },
+  {
+    "name": "LittleAlterBoy",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\LittleAlterBoy.dll"
+  },
+  {
+    "name": "LittleMicroShift",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\LittleMicroShift.dll"
+  },
+  {
+    "name": "LittlePrimalTap",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\LittlePrimalTap.dll"
+  },
+  {
+    "name": "LittleRadiator",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\LittleRadiator.dll"
+  },
+  {
+    "name": "MicroShift",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\MicroShift.dll"
+  },
+  {
+    "name": "PanMan",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\PanMan.dll"
+  },
+  {
+    "name": "PhaseMistress",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\PhaseMistress.dll"
+  },
+  {
+    "name": "PrimalTap",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\PrimalTap.dll"
+  },
+  {
+    "name": "Radiator",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\Radiator.dll"
+  },
+  {
+    "name": "Tremolator",
+    "vendor": "Unknown",
+    "format": "VST2",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\VSTPlugins\\SoundToys\\Tremolator.dll"
+  },
+  {
+    "name": "WaveShell1-VST3 14.21_x64",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\WaveShell1-VST3 14.21_x64.vst3"
+  },
+  {
+    "name": "WaveShell1-VST3 16.6_x64",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\WaveShell1-VST3 16.6_x64.vst3"
+  },
+  {
+    "name": "WaveShell1-VST3 16.7_x64",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\WaveShell1-VST3 16.7_x64.vst3"
+  },
+  {
+    "name": "WaveShell1-VST3-ARA 16.7_x64",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\WaveShell1-VST3-ARA 16.7_x64.vst3"
+  },
+  {
+    "name": "Auto-Key",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Antares\\Auto-Key.vst3"
+  },
+  {
+    "name": "Auto-Tune Pro",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Antares\\Auto-Tune Pro.vst3"
+  },
+  {
+    "name": "FabFilter Micro",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Micro.vst3"
+  },
+  {
+    "name": "FabFilter One",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter One.vst3"
+  },
+  {
+    "name": "FabFilter Pro-C 2",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Pro-C 2.vst3"
+  },
+  {
+    "name": "FabFilter Pro-DS",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Pro-DS.vst3"
+  },
+  {
+    "name": "FabFilter Pro-G",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Pro-G.vst3"
+  },
+  {
+    "name": "FabFilter Pro-L 2",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Pro-L 2.vst3"
+  },
+  {
+    "name": "FabFilter Pro-MB",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Pro-MB.vst3"
+  },
+  {
+    "name": "FabFilter Pro-Q 4",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Pro-Q 4.vst3"
+  },
+  {
+    "name": "FabFilter Pro-R 2",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Pro-R 2.vst3"
+  },
+  {
+    "name": "FabFilter Saturn 2",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Saturn 2.vst3"
+  },
+  {
+    "name": "FabFilter Simplon",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Simplon.vst3"
+  },
+  {
+    "name": "FabFilter Timeless 3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Timeless 3.vst3"
+  },
+  {
+    "name": "FabFilter Twin 3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Twin 3.vst3"
+  },
+  {
+    "name": "FabFilter Volcano 3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\FabFilter\\FabFilter Volcano 3.vst3"
+  },
+  {
+    "name": "Cluster Delay.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Delay",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Cluster Delay.vst3"
+  },
+  {
+    "name": "Evoke.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Evoke.vst3"
+  },
+  {
+    "name": "Flex Chorus.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Flex Chorus.vst3"
+  },
+  {
+    "name": "Fuse Compressor.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Compressor",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Fuse Compressor.vst3"
+  },
+  {
+    "name": "Hybrid Filter.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Hybrid Filter.vst3"
+  },
+  {
+    "name": "Morph EQ.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "EQ",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Morph EQ.vst3"
+  },
+  {
+    "name": "Rift.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Rift.vst3"
+  },
+  {
+    "name": "Ripple Phaser.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Ripple Phaser.vst3"
+  },
+  {
+    "name": "Squash.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Squash.vst3"
+  },
+  {
+    "name": "Swarm Reverb.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Reverb",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Swarm Reverb.vst3"
+  },
+  {
+    "name": "Wave Shifter.vst3",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Wave Shifter.vst3"
+  },
+  {
+    "name": "Cluster Delay",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Delay",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Cluster Delay.vst3\\Contents\\x86_64-win\\Cluster Delay.vst3"
+  },
+  {
+    "name": "Evoke",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Evoke.vst3\\Contents\\x86_64-win\\Evoke.vst3"
+  },
+  {
+    "name": "Flex Chorus",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Flex Chorus.vst3\\Contents\\x86_64-win\\Flex Chorus.vst3"
+  },
+  {
+    "name": "Fuse Compressor",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Compressor",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Fuse Compressor.vst3\\Contents\\x86_64-win\\Fuse Compressor.vst3"
+  },
+  {
+    "name": "Hybrid Filter",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Hybrid Filter.vst3\\Contents\\x86_64-win\\Hybrid Filter.vst3"
+  },
+  {
+    "name": "Morph EQ",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "EQ",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Morph EQ.vst3\\Contents\\x86_64-win\\Morph EQ.vst3"
+  },
+  {
+    "name": "Rift",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Rift.vst3\\Contents\\x86_64-win\\Rift.vst3"
+  },
+  {
+    "name": "Ripple Phaser",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Ripple Phaser.vst3\\Contents\\x86_64-win\\Ripple Phaser.vst3"
+  },
+  {
+    "name": "Squash",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Squash.vst3\\Contents\\x86_64-win\\Squash.vst3"
+  },
+  {
+    "name": "Swarm Reverb",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Reverb",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Swarm Reverb.vst3\\Contents\\x86_64-win\\Swarm Reverb.vst3"
+  },
+  {
+    "name": "Wave Shifter",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Minimal Audio\\Wave Shifter.vst3\\Contents\\x86_64-win\\Wave Shifter.vst3"
+  },
+  {
+    "name": "soothe2_x64",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\oeksound\\soothe2_x64.vst3"
+  },
+  {
+    "name": "Fresh Air",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Slate Digital\\Fresh Air.vst3"
+  },
+  {
+    "name": "Tube-Tech CL 1B",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Softube\\Tube-Tech CL 1B.vst3"
+  },
+  {
+    "name": "ValhallaRoom",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Valhalla DSP\\ValhallaRoom.vst3"
+  },
+  {
+    "name": "ValhallaVintageVerb",
+    "vendor": "Unknown",
+    "format": "VST3",
+    "category": "Unknown",
+    "path": "C:\\Program Files\\Common Files\\VST3\\Valhalla DSP\\ValhallaVintageVerb.vst3"
+  }
+]

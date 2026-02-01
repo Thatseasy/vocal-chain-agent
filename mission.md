@@ -1,6 +1,6 @@
 # Agent Mission
 
-**Objective:** Build the **Vocal Chain Automator**, a hybrid agentic system that empowers music producers to generate complex vocal mixing chains by simply typing a request into Notion.
+**Objective:** Build the **Vocal Chain Generator**, a hybrid agentic system that empowers music producers to generate complex vocal mixing chains by simply typing a request into Notion.
 
 ## Description
 This agent acts as a "Virtual Mixing Engineer" that:
