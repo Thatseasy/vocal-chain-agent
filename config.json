@@ -1,0 +1,10 @@
+{
+  "gemini_api_key": "TEST_KEY",
+  "llm_provider": "gemini",
+  "notion_token": "",
+  "requests_db_id": "",
+  "chains_db_id": "",
+  "plugin_db_id": "",
+  "theme": "dark",
+  "log_level": "INFO"
+}

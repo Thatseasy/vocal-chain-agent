@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocal Chain Agent - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        /* Scrollbar for logs */
+        #logs::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        #logs::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        #logs::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 4px;
+        }
+
+        #logs::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+
+<body class="flex flex-col h-screen overflow-hidden">
+
+    <!-- Header -->
+    <header class="bg-slate-900 border-b border-slate-800 p-4 flex justify-between items-center shadow-md">
+        <div class="flex items-center gap-3">
+            <i data-lucide="mic-2" class="text-blue-500 w-8 h-8"></i>
+            <h1 class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500">
+                Vocal Chain Agent
+            </h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <div id="status-badge"
+                class="px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-400 uppercase tracking-wide">
+                Offline
+            </div>
+            <a href="setup.html" class="p-2 hover:bg-slate-800 rounded-full transition" title="Settings">
+                <i data-lucide="settings" class="w-5 h-5 text-slate-400"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex gap-4 p-4 overflow-hidden">
+
+        <!-- Sidebar Controls -->
+        <aside class="w-64 bg-slate-900 rounded-xl border border-slate-800 p-4 flex flex-col gap-4 shadow-xl">
+            <div class="bg-slate-800 rounded p-3 text-center mb-2">
+                <span class="text-slate-400 text-xs uppercase">Engine Status</span>
+                <div id="engine-status-text" class="text-lg font-bold text-white">Stopped</div>
+            </div>
+
+            <button id="btn-start" onclick="toggleEngine()"
+                class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded transition flex items-center justify-center gap-2">
+                <i data-lucide="play"></i> Start Engine
+            </button>
+            <button id="btn-stop" onclick="stopEngine()"
+                class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded transition flex items-center justify-center gap-2 hidden">
+                <i data-lucide="square"></i> Stop Engine
+            </button>
+
+            <button onclick="scanPlugins()"
+                class="w-full bg-slate-700 hover:bg-slate-600 text-white font-semibold py-2 px-4 rounded transition flex items-center justify-center gap-2 mt-auto">
+                <i data-lucide="refresh-cw"></i> Scan Plugins
+            </button>
+
+            <div class="text-xs text-slate-500 text-center mt-2">
+                v1.0.0 Local
+            </div>
+        </aside>
+
+        <!-- Logs Console -->
+        <section
+            class="flex-1 bg-black rounded-xl border border-slate-800 p-4 flex flex-col shadow-inner font-mono relative">
+            <div class="flex justify-between items-center mb-2 border-b border-slate-800 pb-2">
+                <span class="text-slate-400 text-xs uppercase font-bold">Live Console Output</span>
+                <span id="log-status" class="text-green-500 text-xs">● Connected</span>
+            </div>
+
+            <div id="logs" class="flex-1 overflow-y-auto text-sm space-y-1 p-2">
+                <!-- Log items inject here -->
+                <div class="text-slate-500 italic">Waiting for logs...</div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        let ws;
+        const logContainer = document.getElementById('logs');
+
+        function connectWS() {
+            ws = new WebSocket(`ws://${location.host}/ws/logs`);
+
+            ws.onopen = () => {
+                document.getElementById('log-status').className = "text-green-500 text-xs";
+                document.getElementById('log-status').innerText = "● Connected";
+            };
+
+            ws.onmessage = (event) => {
+                const data = JSON.parse(event.data);
+                appendLog(data.level, data.message);
+            };
+
+            ws.onclose = () => {
+                document.getElementById('log-status').className = "text-red-500 text-xs";
+                document.getElementById('log-status').innerText = "● Disconnected";
+                setTimeout(connectWS, 3000);
+            };
+        }
+
+        function appendLog(level, message) {
+            const div = document.createElement('div');
+            // Basic coloring
+            if (level === 'ERROR') div.className = "text-red-400";
+            else if (level === 'WARNING') div.className = "text-yellow-400";
+            else if (level === 'SUCCESS') div.className = "text-green-400";
+            else div.className = "text-slate-300";
+
+            div.innerText = message;
+            logContainer.appendChild(div);
+            logContainer.scrollTop = logContainer.scrollHeight;
+
+            // Limit history
+            if (logContainer.childElementCount > 500) {
+                logContainer.removeChild(logContainer.firstChild);
+            }
+        }
+
+        async function updateStatus() {
+            try {
+                const res = await fetch('/api/status');
+                const data = await res.json();
+
+                const badge = document.getElementById('status-badge');
+                const txt = document.getElementById('engine-status-text');
+                const btnStart = document.getElementById('btn-start');
+                const btnStop = document.getElementById('btn-stop');
+
+                if (data.running) {
+                    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-green-900 text-green-400 uppercase tracking-wide";
+                    badge.innerText = "Running";
+                    txt.innerText = "Running";
+                    txt.className = "text-lg font-bold text-green-400";
+
+                    btnStart.classList.add('hidden');
+                    btnStop.classList.remove('hidden');
+                } else {
+                    badge.className = "px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-400 uppercase tracking-wide";
+                    badge.innerText = "Idle";
+                    txt.innerText = "Stopped";
+                    txt.className = "text-lg font-bold text-white";
+
+                    btnStart.classList.remove('hidden');
+                    btnStop.classList.add('hidden');
+                }
+            } catch (e) {
+                console.error("Status fetch failed", e);
+            }
+        }
+
+        async function toggleEngine() {
+            await fetch('/api/start', { method: 'POST' });
+            updateStatus();
+        }
+
+        async function stopEngine() {
+            await fetch('/api/stop', { method: 'POST' });
+            updateStatus();
+        }
+
+        async function scanPlugins() {
+            if (confirm("This will scan your system for VSTs. Continue?")) {
+                await fetch('/api/scan', { method: 'POST' });
+                alert("Scan started! Watch the logs.");
+            }
+        }
+
+        // Init
+        connectWS();
+        setInterval(updateStatus, 2000);
+        updateStatus();
+    </script>
+</body>
+
+</html>

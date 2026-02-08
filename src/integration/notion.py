@@ -1,27 +1,30 @@
-import os
 import logging
 from notion_client import Client
 from typing import List, Dict, Any, Optional
-
-logger = logging.getLogger(__name__)
+from src.config_manager import config_manager
+from src.logger import logger
 
 class NotionIntegrator:
     def __init__(self):
-        self.token = os.getenv("NOTION_TOKEN")
-        self.requests_db_id = os.getenv("REQUESTS_DB_ID")
-        self.chains_db_id = os.getenv("CHAINS_DB_ID")
+        # Load from ConfigManager instead of os.getenv
+        self.token = config_manager.notion_token
+        # Access nested or specific config fields if they exist, 
+        # relying on the ConfigManager's get() method or property access
+        self.requests_db_id = config_manager.get("requests_db_id")
+        self.chains_db_id = config_manager.get("chains_db_id")
         
         if not self.token:
-            logger.warning("NOTION_TOKEN not found in environment variables.")
-        
-        self.client = Client(auth=self.token) if self.token else None
+            logger.warning("NOTION", "No Notion Token found in configuration.")
+            self.client = None
+        else:
+            self.client = Client(auth=self.token)
 
     def get_pending_requests(self) -> List[Dict[str, Any]]:
         """
         Fetches requests with Status 'New' from the Requests DB.
         """
         if not self.client or not self.requests_db_id:
-            logger.error("Notion client not initialized or DB ID missing.")
+            logger.error("NOTION", "Notion client not initialized or DB ID missing.")
             return []
 
         try:
@@ -38,7 +41,7 @@ class NotionIntegrator:
             )
             return response.get("results", [])
         except Exception as e:
-            logger.error(f"Error fetching pending requests: {e}")
+            logger.error("NOTION", f"Error fetching pending requests: {e}")
             return []
 
     def update_request_status(self, page_id: str, status: str):
@@ -59,9 +62,9 @@ class NotionIntegrator:
                     }
                 }
             )
-            logger.info(f"Updated page {page_id} status to {status}")
+            logger.info("NOTION", f"Updated page {page_id} status to {status}")
         except Exception as e:
-            logger.error(f"Error updating status for {page_id}: {e}")
+            logger.error("NOTION", f"Error updating status for {page_id}: {e}")
 
     def create_chain_entry(self, request_id_str: str, step_order: int, step_data: Dict[str, str]):
         """
@@ -69,7 +72,7 @@ class NotionIntegrator:
         step_data should contain: step_name, plugin, settings, why
         """
         if not self.client or not self.chains_db_id:
-            logger.error("Cannot write chain entry: Config missing.")
+            logger.error("NOTION", "Cannot write chain entry: Config missing.")
             return
 
         try:
@@ -109,7 +112,7 @@ class NotionIntegrator:
                 }
             )
         except Exception as e:
-            logger.error(f"Error creating chain entry: {e}")
+            logger.error("NOTION", f"Error creating chain entry: {e}")
 
     def parse_request_item(self, page: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """
@@ -138,5 +141,6 @@ class NotionIntegrator:
                 "status": get_text("Status")
             }
         except Exception as e:
-            logger.error(f"Error parsing request page {page.get('id')}: {e}")
+            logger.error("NOTION", f"Error parsing request page {page.get('id')}: {e}")
             return None
+

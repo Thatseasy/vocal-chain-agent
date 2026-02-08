@@ -1,11 +1,9 @@
-import os
 import json
-import logging
-from typing import List, Dict, Any
+from typing import List, Dict
 from google import genai
 from dataclasses import dataclass
-
-logger = logging.getLogger(__name__)
+from src.config_manager import config_manager
+from src.logger import logger
 
 @dataclass
 class VocalChainStep:
@@ -16,9 +14,9 @@ class VocalChainStep:
 
 class GeminiIntegrator:
     def __init__(self):
-        self.api_key = os.getenv("GEMINI_API_KEY")
+        self.api_key = config_manager.gemini_api_key
         if not self.api_key:
-            logger.warning("GEMINI_API_KEY not found in environment variables.")
+            logger.warning("GEMINI", "GEMINI_API_KEY not found in configuration.")
             self.client = None
         else:
             self.client = genai.Client(api_key=self.api_key)
@@ -29,7 +27,7 @@ class GeminiIntegrator:
         Generates a vocal mixing chain based on the user request and available plugins.
         """
         if not self.client:
-            logger.error("Gemini client not initialized. Cannot generate chain.")
+            logger.error("GEMINI", "Client not initialized. Cannot generate chain.")
             return []
 
         # Prepare the prompt context
@@ -77,10 +75,6 @@ class GeminiIntegrator:
                 }
             )
             
-            # The new SDK parses JSON automatically if response_mime_type is set? 
-            # Actually, need to check if response.text or response.parsed
-            # Usually it's response.text for the JSON string.
-            
             data = json.loads(response.text)
             
             # Ensure it's a list
@@ -89,9 +83,10 @@ class GeminiIntegrator:
             elif isinstance(data, dict) and "chain" in data:
                 return data["chain"]
             else:
-                logger.error(f"Unexpected JSON structure from Gemini: {data}")
+                logger.error("GEMINI", f"Unexpected JSON structure from Gemini: {data}")
                 return []
                 
         except Exception as e:
-            logger.error(f"Error calling Gemini or parsing response: {e}")
+            logger.error("GEMINI", f"Error calling Gemini or parsing response: {e}")
             return []
+

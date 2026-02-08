@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vocal Chain Agent - Setup</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+
+<body class="flex items-center justify-center min-h-screen">
+
+    <div class="w-full max-w-lg bg-slate-900 p-8 rounded-xl shadow-2xl border border-slate-800">
+        <!-- Header -->
+        <h1
+            class="text-3xl font-bold text-center mb-6 text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+            Vocal Chain Agent
+        </h1>
+
+        <!-- Step 1: LLM -->
+        <div id="step-1" class="step">
+            <h2 class="text-xl font-semibold mb-4 text-blue-400">Step 1: AI Configuration</h2>
+            <p class="mb-4 text-slate-400 text-sm">We need a brain. Get your free API Key from Google AI Studio.</p>
+
+            <label class="block mb-2">Gemini API Key</label>
+            <input type="password" id="gemini-key"
+                class="w-full bg-slate-800 border border-slate-600 rounded p-2 text-white focus:outline-none focus:border-blue-500 mb-4"
+                placeholder="AIzaSy...">
+
+            <button onclick="nextStep(2)"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition">
+                Next: Connect Notion
+            </button>
+        </div>
+
+        <!-- Step 2: Notion -->
+        <div id="step-2" class="step hidden">
+            <h2 class="text-xl font-semibold mb-4 text-green-400">Step 2: Notion Access</h2>
+
+            <div class="bg-slate-800 p-3 rounded mb-4 text-sm border border-slate-700">
+                <span class="text-yellow-400 font-bold">First:</span>
+                <a href="https://thats-easy.notion.site/Vocal-Chain-Agent-Workspace-301d261b913c80e5808acb646d3d3805?source=copy_link"
+                    target="_blank" class="text-blue-400 underline hover:text-blue-300">Duplicate the Official
+                    Notion Template</a>
+                <br><span class="text-xs text-slate-500">(Right-click & open in new tab)</span>
+            </div>
+
+            <p class="mb-4 text-slate-400 text-sm">
+                1. Create an Integration at <a href="https://www.notion.so/my-integrations" target="_blank"
+                    class="text-blue-400 underline">notion.so</a><br>
+                2. Paste the Token below.<br>
+                3. Share your Notion Page with this Integration.
+            </p>
+
+            <label class="block mb-2">Notion Integration Token</label>
+            <input type="password" id="notion-token"
+                class="w-full bg-slate-800 border border-slate-600 rounded p-2 text-white focus:outline-none focus:border-blue-500 mb-4"
+                placeholder="secret_...">
+
+            <h3 class="font-bold text-sm mb-2">Database IDs (from URL)</h3>
+            <div
+                class="w-full bg-slate-800 border border-slate-600 rounded p-2 text-white focus:outline-none focus:border-blue-500 mb-4">
+                <input type="text" id="req-db" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-xs"
+                    placeholder="Requests DB ID">
+                <input type="text" id="chain-db" class="w-full bg-slate-800 border border-slate-700 rounded p-2 text-xs"
+                    placeholder="Chains DB ID">
+            </div>
+
+            <div class="flex gap-2">
+                <button onclick="nextStep(1)"
+                    class="w-1/3 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 px-4 rounded">Back</button>
+                <button onclick="saveAndFinish()"
+                    class="w-2/3 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded transition">
+                    Save & Finish
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function nextStep(step) {
+            document.querySelectorAll('.step').forEach(el => el.classList.add('hidden'));
+            document.getElementById('step-' + step).classList.remove('hidden');
+        }
+
+        async function saveAndFinish() {
+            const config = {
+                gemini_api_key: document.getElementById('gemini-key').value,
+                notion_token: document.getElementById('notion-token').value,
+                requests_db_id: document.getElementById('req-db').value,
+                chains_db_id: document.getElementById('chain-db').value
+            };
+
+            try {
+                const res = await fetch('/api/config', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(config)
+                });
+
+                if (res.ok) {
+                    window.location.href = '/static/index.html';
+                } else {
+                    alert('Error saving config');
+                }
+            } catch (e) {
+                alert('Connection error: ' + e);
+            }
+        }
+
+        // Load existing config on start
+        window.onload = async () => {
+            const res = await fetch('/api/config');
+            if (res.ok) {
+                const data = await res.json();
+                if (data.gemini_api_key) document.getElementById('gemini-key').value = data.gemini_api_key;
+                if (data.notion_token) document.getElementById('notion-token').value = data.notion_token;
+                if (data.requests_db_id) document.getElementById('req-db').value = data.requests_db_id;
+                if (data.chains_db_id) document.getElementById('chain-db').value = data.chains_db_id;
+            }
+        }
+    </script>
+</body>
+
+</html>
